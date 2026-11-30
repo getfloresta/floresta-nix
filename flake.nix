@@ -119,7 +119,10 @@
             releases.program = attestation.listReleases;
           };
 
-          formatter = pkgs.nixfmt-classic;
+          # `nix fmt` passes no paths, so a bare nixfmt would read stdin and
+          # fail; nixfmt-tree is the treefmt wrapper nixfmt itself points at,
+          # and it carries the same nixfmt nix-sanity-check enforces.
+          formatter = pkgs.nixfmt-tree;
 
           # No git hook is installed for you: the four linters are here, and
           # `nix build .#checks.<system>.nix-sanity-check` runs exactly what
