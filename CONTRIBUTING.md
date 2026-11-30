@@ -42,7 +42,7 @@ Pull requests need to be reviewed by at least one maintainer. We follow the same
 
 ## Coding Conventions
 
-This is a Nix-only repository. All `.nix` files must pass the pre-commit hooks enforced by CI and offered by the checks in the devshell:
+This is a Nix-only repository. All `.nix` files must pass the four linters the `nix-sanity-check` flake check runs, which is what CI enforces:
 
 - **nixfmt**: formatting
 - **deadnix**: unused code detection
@@ -57,7 +57,13 @@ nix develop
 
 If you use [direnv](https://direnv.net/), the `.envrc` is already set up — just run `direnv allow` and the environment will activate automatically when you enter the directory.
 
-The dev shell also installs pre-commit hooks that automatically run nixfmt, deadnix, nil, and statix on every commit, catching issues before they reach CI.
+No git hook is installed for you. The dev shell ships all four tools, so
+run them from a hook of your own, or run the whole check exactly as CI does
+before you push:
+
+```sh
+nix build .#checks.$(nix eval --impure --raw --expr builtins.currentSystem).nix-sanity-check
+```
 
 ## Testing
 

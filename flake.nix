@@ -50,7 +50,6 @@
         {
           pkgs,
           system,
-          self',
           ...
         }:
         let
@@ -70,13 +69,15 @@
           _module.args.pkgs = pkgsFor system;
 
           checks = {
-            nix-sanity-check = inputs.pre-commit-hooks.lib.${system}.run {
+            nix-sanity-check = import ./lib/nix-sanity-check.nix {
+              inherit pkgs;
               src = pkgs.lib.fileset.toSource {
                 root = ./.;
                 fileset = pkgs.lib.fileset.unions [
                   ./lib/attestation.nix
                   ./lib/floresta-build.nix
                   ./lib/mkFlorestaDistro.nix
+                  ./lib/nix-sanity-check.nix
                   ./lib/patches/android-patches.nix
                   ./lib/targets.nix
                   ./lib/floresta-service.nix
@@ -85,12 +86,6 @@
                   ./flake.nix
                   ./flake.lock
                 ];
-              };
-              hooks = {
-                nixfmt.enable = true;
-                deadnix.enable = true;
-                nil.enable = true;
-                statix.enable = true;
               };
             };
 
@@ -126,11 +121,15 @@
 
           formatter = pkgs.nixfmt-classic;
 
+          # No git hook is installed for you: the four linters are here, and
+          # `nix build .#checks.<system>.nix-sanity-check` runs exactly what
+          # CI runs, from whatever hook you choose to write.
           devShells.default = pkgs.mkShell {
-            inherit (self'.checks.nix-sanity-check) shellHook;
             packages = with pkgs; [
+              deadnix
               nil
               nixfmt
+              statix
               just
               nix-output-monitor
               cachix
@@ -143,10 +142,6 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
-
-    pre-commit-hooks = {
-      url = "github:cachix/git-hooks.nix";
-    };
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";

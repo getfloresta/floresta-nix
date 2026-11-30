@@ -35,11 +35,11 @@ let
           allowUnfree = true;
         };
       }).androidenv.composeAndroidPackages
-      {
-        platformVersions = [ "34" ];
-        ndkVersions = [ ndkVersion ];
-        includeNDK = true;
-      }
+        {
+          platformVersions = [ "34" ];
+          ndkVersions = [ ndkVersion ];
+          includeNDK = true;
+        }
     ).androidsdk;
 
   ndk = "${androidSdk}/libexec/android-sdk/ndk/${ndkVersion}";
