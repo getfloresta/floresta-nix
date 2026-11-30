@@ -42,7 +42,7 @@ jobs:
             host: x86_64-linux
           - runner: ubuntu-24.04-arm
             host: aarch64-linux
-          - runner: macos-14
+          - runner: macos-15
             host: aarch64-darwin
 
     runs-on: ${{ matrix.runner }}
