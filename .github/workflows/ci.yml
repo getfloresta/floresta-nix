@@ -26,7 +26,7 @@ jobs:
             experimental-features = nix-command flakes
             accept-flake-config = true
 
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         with:
           name: floresta-flake
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
@@ -51,7 +51,7 @@ jobs:
             experimental-features = nix-command flakes
             accept-flake-config = true
 
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         with:
           name: floresta-flake
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
@@ -127,7 +127,7 @@ jobs:
             experimental-features = nix-command flakes
             accept-flake-config = true
 
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         with:
           name: floresta-flake
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
